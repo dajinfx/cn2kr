@@ -812,9 +812,10 @@ img { max-width: 100%; display: block; }
   gap: 8px;
   min-height: 0;
   padding: 4px 10px;
+  margin-bottom: -5px;
   border-color: transparent;
   background: transparent;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
 }
