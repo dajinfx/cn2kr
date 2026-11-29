@@ -14,6 +14,12 @@
         </p>
 
         <div class="rate-rows">
+          <div class="rate-row rate-row--head">
+            <span class="head-input">금액</span>
+            <span class="head-name">통화</span>
+            <span class="head-rate">환율</span>
+          </div>
+
           <label class="rate-row rate-row--base">
             <input v-model.number="calc.krw" type="number" min="0" step="any" inputmode="decimal" class="rate-row-input" />
             <span class="rate-row-name">원 (KRW)</span>
@@ -42,23 +48,29 @@
       <!-- 差异表：计算器1 - 计算器2 -->
       <section class="tool-card">
         <h2 class="tool-title">차이</h2>
-        <p class="tool-note">왼쪽 숫자 = 환율 계산기 1 − 환율 계산기 2, 오른쪽 = 통화</p>
-        <table class="diff-table">
-          <tbody>
-            <tr>
-              <td :class="diffClass(calcs[0].krw - calcs[1].krw)">
-                {{ fmtDiff(calcs[0].krw - calcs[1].krw, 0) }}
-              </td>
-              <td>원 (KRW)</td>
-            </tr>
-            <tr v-for="c in CURRENCIES" :key="c.code">
-              <td :class="diffClass(calcs[0].amounts[c.code] - calcs[1].amounts[c.code])">
-                {{ fmtDiff(calcs[0].amounts[c.code] - calcs[1].amounts[c.code], c.decimals) }}
-              </td>
-              <td>{{ c.name }} ({{ c.code }})</td>
-            </tr>
-          </tbody>
-        </table>
+        <p class="tool-note">환율 계산기 1 − 환율 계산기 2</p>
+
+        <div class="rate-rows">
+          <div class="rate-row rate-row--head">
+            <span class="head-input">차이</span>
+            <span class="head-name">통화</span>
+            <span class="head-rate"></span>
+          </div>
+
+          <div class="rate-row diff-row">
+            <span class="diff-val" :class="diffClass(calcs[0].krw - calcs[1].krw)">
+              {{ fmtDiff(calcs[0].krw - calcs[1].krw, 0) }}
+            </span>
+            <span class="diff-cur">원 (KRW)</span>
+          </div>
+
+          <div v-for="c in CURRENCIES" :key="c.code" class="rate-row diff-row">
+            <span class="diff-val" :class="diffClass(calcs[0].amounts[c.code] - calcs[1].amounts[c.code])">
+              {{ fmtDiff(calcs[0].amounts[c.code] - calcs[1].amounts[c.code], c.decimals) }}
+            </span>
+            <span class="diff-cur">{{ c.name }} ({{ c.code }})</span>
+          </div>
+        </div>
       </section>
     </div>
   </div>
