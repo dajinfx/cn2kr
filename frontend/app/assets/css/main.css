@@ -767,6 +767,7 @@ img { max-width: 100%; display: block; }
 .rate-row-input {
   width: 96px;
   min-width: 0;
+  height: 38px;
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -801,18 +802,22 @@ img { max-width: 100%; display: block; }
   border-collapse: collapse;
   font-size: 14px;
 }
-.diff-table th,
-.diff-table td {
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
 .diff-table th {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
 }
-.diff-table td:last-child {
+.diff-table th:first-child { text-align: right; }
+.diff-table td {
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  text-align: left;
+}
+.diff-table td:first-child {
   text-align: right;
   font-weight: 700;
   font-variant-numeric: tabular-nums;

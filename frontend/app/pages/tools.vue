@@ -46,22 +46,22 @@
         <table class="diff-table">
           <thead>
             <tr>
-              <th>통화</th>
               <th>차이</th>
+              <th>통화</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>원 (KRW)</td>
               <td :class="diffClass(calcs[0].krw - calcs[1].krw)">
                 {{ fmtDiff(calcs[0].krw - calcs[1].krw, 0) }}
               </td>
+              <td>원 (KRW)</td>
             </tr>
             <tr v-for="c in CURRENCIES" :key="c.code">
-              <td>{{ c.name }} ({{ c.code }})</td>
               <td :class="diffClass(calcs[0].amounts[c.code] - calcs[1].amounts[c.code])">
                 {{ fmtDiff(calcs[0].amounts[c.code] - calcs[1].amounts[c.code], c.decimals) }}
               </td>
+              <td>{{ c.name }} ({{ c.code }})</td>
             </tr>
           </tbody>
         </table>
