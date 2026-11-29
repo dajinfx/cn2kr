@@ -688,9 +688,14 @@ img { max-width: 100%; display: block; }
 }
 .tool-note {
   font-size: 13px;
+  line-height: 1.5;
   color: var(--muted);
   margin-bottom: 16px;
-  min-height: 43px;
+  height: 39px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .tool-field {
   display: flex;
@@ -815,7 +820,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: -5px;
   border-color: transparent;
   background: transparent;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--muted);
 }
