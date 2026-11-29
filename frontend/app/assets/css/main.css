@@ -690,6 +690,7 @@ img { max-width: 100%; display: block; }
   font-size: 13px;
   color: var(--muted);
   margin-bottom: 16px;
+  min-height: 43px;
 }
 .tool-field {
   display: flex;
@@ -799,28 +800,31 @@ img { max-width: 100%; display: block; }
 
 .diff-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 10px;
   font-size: 14px;
 }
-.diff-table th {
-  padding: 6px 12px;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.diff-table th:first-child { text-align: right; }
 .diff-table td {
   height: 56px;
   padding: 0 12px;
+  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
   text-align: left;
+  background: #fafbfc;
 }
 .diff-table td:first-child {
+  border-left: 1px solid var(--line);
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
   text-align: right;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+.diff-table td:last-child {
+  border-right: 1px solid var(--line);
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
 }
 .diff-pos { color: #059669; }
 .diff-neg { color: #dc2626; }

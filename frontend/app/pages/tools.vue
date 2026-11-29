@@ -42,14 +42,8 @@
       <!-- 差异表：计算器1 - 计算器2 -->
       <section class="tool-card">
         <h2 class="tool-title">차이</h2>
-        <p class="tool-note">환율 계산기 1 − 환율 계산기 2</p>
+        <p class="tool-note">왼쪽 숫자 = 환율 계산기 1 − 환율 계산기 2, 오른쪽 = 통화</p>
         <table class="diff-table">
-          <thead>
-            <tr>
-              <th>차이</th>
-              <th>통화</th>
-            </tr>
-          </thead>
           <tbody>
             <tr>
               <td :class="diffClass(calcs[0].krw - calcs[1].krw)">
