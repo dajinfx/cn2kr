@@ -5,24 +5,24 @@
       <p>중국 직구·여행에 필요한 계산기를 모았습니다</p>
     </div>
 
-    <div class="tools-grid">
-      <!-- 汇率计算器 -->
-      <section class="tool-card">
-        <h2 class="tool-title">환율 계산기</h2>
+    <div class="tools-grid tools-grid--3">
+      <!-- 汇率计算器 1 / 2 -->
+      <section v-for="(calc, idx) in calcs" :key="idx" class="tool-card">
+        <h2 class="tool-title">환율 계산기 {{ idx + 1 }}</h2>
         <p class="tool-note">
           실시간 환율입니다. 한 칸에 입력하면 나머지 통화가 자동으로 연동됩니다.
         </p>
 
         <div class="rate-rows">
           <label class="rate-row rate-row--base">
-            <input v-model.number="krw" type="number" min="0" step="any" inputmode="decimal" class="rate-row-input" />
+            <input v-model.number="calc.krw" type="number" min="0" step="any" inputmode="decimal" class="rate-row-input" />
             <span class="rate-row-name">원 (KRW)</span>
             <span class="rate-row-rate">기준 통화</span>
           </label>
 
           <label v-for="c in CURRENCIES" :key="c.code" class="rate-row">
             <input
-              v-model.number="amounts[c.code]"
+              v-model.number="calc.amounts[c.code]"
               type="number"
               min="0"
               step="any"
@@ -39,26 +39,32 @@
         <p v-else class="tool-live tool-live--warn">⚠️ 실시간 환율을 불러오지 못해 기본값을 표시합니다</p>
       </section>
 
-      <!-- 关税估算器 -->
+      <!-- 差异表：计算器1 - 计算器2 -->
       <section class="tool-card">
-        <h2 class="tool-title">직구 관세 간편 계산</h2>
-        <p class="tool-note">간단한 추정용입니다. 정확한 세액은 관세청을 확인하세요.</p>
-        <label class="tool-field">
-          <span>상품 금액 (USD)</span>
-          <input v-model.number="usd" type="number" min="0" step="1" placeholder="예: 80" />
-        </label>
-        <label class="tool-field">
-          <span>배송 국가</span>
-          <select v-model="origin">
-            <option value="us">미국발</option>
-            <option value="other">그 외 국가(중국 등)</option>
-          </select>
-        </label>
-        <div class="tool-duty" :class="dutyStatus">
-          <p v-if="isFree" class="duty-free">✅ 면세 범위 내입니다 ({{ limit }}$ 이하)</p>
-          <p v-else class="duty-pay">⚠️ 면세 한도 초과 — 예상 관세 약 <strong>{{ duty }}원</strong></p>
-        </div>
-        <p class="tool-note">면세 한도: 미국발 200$ · 그 외 150$ (물품가 기준, 단순화)</p>
+        <h2 class="tool-title">차이</h2>
+        <p class="tool-note">환율 계산기 1 − 환율 계산기 2</p>
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>통화</th>
+              <th>차이</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>원 (KRW)</td>
+              <td :class="diffClass(calcs[0].krw - calcs[1].krw)">
+                {{ fmtDiff(calcs[0].krw - calcs[1].krw, 0) }}
+              </td>
+            </tr>
+            <tr v-for="c in CURRENCIES" :key="c.code">
+              <td>{{ c.name }} ({{ c.code }})</td>
+              <td :class="diffClass(calcs[0].amounts[c.code] - calcs[1].amounts[c.code])">
+                {{ fmtDiff(calcs[0].amounts[c.code] - calcs[1].amounts[c.code], c.decimals) }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </section>
     </div>
   </div>
@@ -67,7 +73,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
 
-// ===== 汇率计算器 =====
+// ===== 汇率计算器（两个实例共用同一套实时汇率） =====
 // rate = 1 단위 통화의 원(KRW) 가치. scale = 표시용 단위(동은 1000).
 const CURRENCIES = reactive([
   { code: 'USD', name: '달러', scale: 1, decimals: 2, rate: 1337 },
@@ -77,8 +83,6 @@ const CURRENCIES = reactive([
   { code: 'VND', name: '동', scale: 1000, decimals: 0, rate: 0.052 },
 ])
 
-// 基准：韩元金额（单一数据源）。各币种字段由它派生，改任何一个都会反向更新它。
-const krw = ref(10000)
 const loading = ref(true)
 const liveTime = ref('')
 
@@ -87,25 +91,23 @@ function roundTo(v, d) {
   return Math.round(v * f) / f
 }
 
-function find(code) {
-  return CURRENCIES.find((c) => c.code === code)
+// 每个计算器：独立 KRW 基准 + 各币种联动输入（get/set computed）
+function makeCalculator(initialKrw) {
+  const state = reactive({ krw: initialKrw, amounts: {} })
+  for (const c of CURRENCIES) {
+    state.amounts[c.code] = computed({
+      get: () => (c.rate ? roundTo(state.krw / c.rate, c.decimals) : 0),
+      set: (v) => {
+        const n = Number(v)
+        if (!isFinite(n) || n < 0) return
+        if (c.rate) state.krw = Math.round(n * c.rate)
+      },
+    })
+  }
+  return state
 }
 
-// 各币种的联动输入框（get/set computed，放进 reactive 让模板自动解包）
-const amounts = reactive({})
-for (const c of CURRENCIES) {
-  amounts[c.code] = computed({
-    get: () => {
-      if (!c.rate) return 0
-      return roundTo(krw.value / c.rate, c.decimals)
-    },
-    set: (v) => {
-      const n = Number(v)
-      if (!isFinite(n) || n < 0) return
-      if (c.rate) krw.value = Math.round(n * c.rate)
-    },
-  })
-}
+const calcs = [makeCalculator(10000), makeCalculator(10000)]
 
 function scaleLabel(c) {
   return c.scale === 1 ? '1' : c.scale.toLocaleString('ko-KR')
@@ -116,7 +118,19 @@ function fmtRate(c) {
   return scaled.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '원'
 }
 
-// 拉取实时汇率（免费公开 API，打开页面即调用）
+function fmtDiff(v, decimals) {
+  const r = roundTo(v, decimals)
+  const s = Math.abs(r).toLocaleString('ko-KR', { maximumFractionDigits: decimals })
+  return r > 0 ? '+' + s : r < 0 ? '-' + s : s
+}
+
+function diffClass(v) {
+  if (v > 0) return 'diff-pos'
+  if (v < 0) return 'diff-neg'
+  return ''
+}
+
+// 拉取实时汇率（免费公开 API，打开页面即调用；两个计算器共享）
 async function loadRates() {
   loading.value = true
   try {
@@ -138,21 +152,8 @@ async function loadRates() {
 
 onMounted(loadRates)
 
-// ===== 关税计算器 =====
-const usd = ref(80)
-const origin = ref('other')
-const limit = computed(() => (origin.value === 'us' ? 200 : 150))
-const isFree = computed(() => (usd.value || 0) <= limit.value)
-const dutyStatus = computed(() => (isFree.value ? 'free' : 'pay'))
-const duty = computed(() => {
-  const over = (usd.value || 0) - limit.value
-  if (over <= 0) return 0
-  const overKrw = over * 1400
-  return Math.round(overKrw * 0.2)
-})
-
 useSeoMeta({
   title: '실용 도구 — cn2kr',
-  description: '중국 직구·여행에 필요한 환율 계산기와 관세 계산기.',
+  description: '중국 직구·여행에 필요한 환율 계산기.',
 })
 </script>
