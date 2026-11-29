@@ -821,7 +821,7 @@ img { max-width: 100%; display: block; }
 .head-input {
   width: 140px;
   flex: none;
-  text-align: right;
+  text-align: center;
 }
 .head-name {
   flex: 1;
