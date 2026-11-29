@@ -817,9 +817,8 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 0;
-  padding: 4px 10px;
-  margin-bottom: -5px;
+  height: 26px;
+  padding: 0 10px;
   border-color: transparent;
   background: transparent;
   font-size: 14px;
