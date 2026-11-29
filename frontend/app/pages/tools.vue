@@ -53,8 +53,7 @@
         <div class="rate-rows">
           <div class="rate-row rate-row--head">
             <span class="head-input">차이</span>
-            <span class="head-name">통화</span>
-            <span class="head-rate"></span>
+            <span class="head-name diff-head-name">통화</span>
           </div>
 
           <div class="rate-row diff-row">

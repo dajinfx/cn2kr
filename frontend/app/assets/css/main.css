@@ -838,6 +838,10 @@ img { max-width: 100%; display: block; }
   color: var(--body);
   white-space: nowrap;
 }
+.diff-head-name {
+  flex: none;
+  margin-left: auto;
+}
 .diff-pos { color: #059669; }
 .diff-neg { color: #dc2626; }
 
