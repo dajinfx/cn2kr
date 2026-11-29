@@ -839,6 +839,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 56px;
 }
 .diff-val {
   width: 140px;
