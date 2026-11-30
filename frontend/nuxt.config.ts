@@ -9,6 +9,13 @@ export default defineNuxtConfig({
     url: 'https://cn2kr.net',
     name: 'cn2kr',
     description: '중국의 테크 · 여행 · 직구를 한국 시선으로 소개합니다',
+    // URL 不带尾斜杠（配合 routeRules.trailingSlash=false 与 Cloudflare 设置）
+    trailingSlash: false,
+  },
+
+  // 全站 URL 不带尾斜杠：/about、/articles/xxx（不是 /about/）
+  routeRules: {
+    '/**': { trailingSlash: false },
   },
 
   content: {
