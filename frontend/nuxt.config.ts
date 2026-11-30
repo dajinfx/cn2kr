@@ -9,9 +9,13 @@ export default defineNuxtConfig({
     url: 'https://cn2kr.net',
     name: 'cn2kr',
     description: '중국의 테크 · 여행 · 직구를 한국 시선으로 소개합니다',
-    // 静态页 URL 带尾斜杠（Nuxt generate 产物 /xxx/index.html），sitemap 必须一致，
-    // 否则 Naver 抓取不带斜杠 URL 会遇 308 被标记为「리다이렉션 페이지」收录受限
-    trailingSlash: true,
+    // URL 不带尾斜杠（配合 routeRules.trailingSlash=false 与 Cloudflare 设置）
+    trailingSlash: false,
+  },
+
+  // 全站 URL 不带尾斜杠：/about、/articles/xxx（不是 /about/）
+  routeRules: {
+    '/**': { trailingSlash: false },
   },
 
   content: {
