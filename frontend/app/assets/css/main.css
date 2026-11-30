@@ -856,6 +856,96 @@ img { max-width: 100%; display: block; }
 .diff-pos { color: #059669; }
 .diff-neg { color: #dc2626; }
 
+/* ============ 翻译工具卡片（Glass Translate，玻璃拟态） ============ */
+.translate-card {
+  max-width: 1160px;
+  margin: 24px auto 0;
+}
+.translate-glass {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 30px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.10), rgba(59, 130, 246, 0.07) 45%, rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+  backdrop-filter: blur(10px);
+}
+.translate-mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--ink);
+  flex: none;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.06);
+}
+.translate-mark-zh { color: #dc2626; }
+.translate-mark-arrow { color: var(--muted); font-size: 14px; }
+.translate-mark-kr { color: #2563eb; }
+.translate-body { flex: 1; min-width: 0; }
+.translate-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.12);
+  vertical-align: middle;
+}
+.translate-desc {
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: var(--body);
+}
+.translate-features {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.translate-features li {
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.translate-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.translate-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.34);
+}
+@media (max-width: 700px) {
+  .translate-glass { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .translate-cta { width: 100%; justify-content: center; }
+}
+
 /* ============ Yahoo 式首页（左文字流 + 右 widgets） ============ */
 .yahoo-main {
   display: grid;

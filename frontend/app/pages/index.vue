@@ -1,119 +1,44 @@
 <template>
-  <div>
-    <!-- 三栏布局：左 widgets + 主新闻流 + 右 widgets -->
-    <div class="container portal-grid">
-      <!-- 左栏 widgets -->
-      <aside class="portal-left">
-        <section class="widget">
-          <h3 class="widget-title">인기 글</h3>
-          <ol class="widget-rank">
-            <li v-for="(p, i) in popularPosts" :key="p.path">
-              <NuxtLink :to="p.path">
-                <span class="widget-num">{{ i + 1 }}</span>
-                <span class="widget-body">
-                  <span class="widget-text">{{ p.title }}</span>
-                  <span class="widget-date">{{ formatDate(p.meta?.date) }}</span>
-                </span>
-              </NuxtLink>
-            </li>
-          </ol>
-        </section>
-        <section class="widget">
-          <h3 class="widget-title">카테고리</h3>
-          <ul class="widget-list">
-            <li v-for="cat in CATEGORIES" :key="cat.slug">
-              <NuxtLink :to="`/category/${cat.slug}`">{{ cat.name }}</NuxtLink>
-            </li>
-          </ul>
-        </section>
-      </aside>
-
-      <!-- 主内容：新闻流 -->
-      <main class="portal-center">
-        <!-- 大头图头条 -->
-        <NuxtLink v-if="lead" :to="lead.path" class="lead-card">
-          <div class="lead-thumb">
-            <img :src="lead.meta?.image" :alt="lead.title" loading="eager" />
-          </div>
-          <div class="lead-body">
-            <h1>{{ lead.title }}</h1>
-            <span class="lead-meta">
-              <span :style="{ color: categoryColor(lead.meta?.category) }">{{ lead.meta?.category }}</span>
-              <span>·</span>
-              <span>{{ formatDate(lead.meta?.date) }}</span>
-            </span>
-          </div>
+  <main class="desk container">
+    <aside class="rail">
+      <h2>실용 가이드</h2>
+      <section v-for="guide in guides" :key="guide.path">
+        <NuxtLink :to="guide.path">
+          <strong class="channel">{{ guide.label }}</strong>
+          <span class="topic-hint">{{ guide.title }}</span>
         </NuxtLink>
-
-        <!-- 排名小卡片 -->
-        <ol class="rank-list">
-          <li v-for="(p, i) in rankPosts" :key="p.path">
-            <NuxtLink :to="p.path" class="rank-card">
-              <div class="rank-thumb">
-                <img :src="p.meta?.image" :alt="p.title" loading="eager" />
-              </div>
-              <div class="rank-body">
-                <span class="rank-num">{{ i + 2 }}</span>
-                <div class="rank-text">
-                  <h3>{{ p.title }}</h3>
-                  <p v-if="p.description" class="rank-desc">{{ p.description }}</p>
-                </div>
-              </div>
-            </NuxtLink>
-          </li>
-        </ol>
-
-        <!-- 新闻流（图左文右） -->
-        <div class="news-list">
-          <NuxtLink v-for="p in feedPosts" :key="p.path" :to="p.path" class="news-item">
-            <div class="news-thumb">
-              <img :src="p.meta?.image" :alt="p.title" loading="eager" />
-            </div>
-            <div class="news-body">
-              <h3>{{ p.title }}</h3>
-              <p v-if="p.description" class="news-desc">{{ p.description }}</p>
-              <span class="news-meta">
-                <span :style="{ color: categoryColor(p.meta?.category) }">{{ p.meta?.category }}</span>
-                <span>·</span>
-                <span>{{ formatDate(p.meta?.date) }}</span>
-              </span>
-            </div>
-          </NuxtLink>
-        </div>
-
-        <div v-if="feedPosts.length < allRestPosts.length" class="load-more-wrap">
-          <button class="load-more" type="button" @click="loadMore">
-            더 보기 <span class="load-more-count">({{ allRestPosts.length - feedPosts.length }}개 남음)</span>
-          </button>
-        </div>
-      </main>
-
-      <!-- 右栏 widgets -->
-      <aside class="portal-right">
-        <section class="widget">
-          <h3 class="widget-title">환율</h3>
-          <div class="widget-rate">
-            <span>1 CNY</span>
-            <span class="widget-eq">=</span>
-            <strong>190 KRW</strong>
-          </div>
-          <NuxtLink to="/tools" class="widget-link">환율·관세 계산기 →</NuxtLink>
-        </section>
-        <section class="widget">
-          <h3 class="widget-title">cn2kr</h3>
-          <ul class="widget-list">
-            <li><NuxtLink to="/about">about</NuxtLink></li>
-            <li><NuxtLink to="/tools">Tool</NuxtLink></li>
-            <li><NuxtLink to="/search">검색</NuxtLink></li>
-          </ul>
-        </section>
-      </aside>
+      </section>
+    </aside>
+    <div class="stream">
+      <NuxtLink v-if="lead" class="headline" :to="lead.path">
+        <img :src="lead.meta?.image" alt="" fetchpriority="high">
+        <small>{{ lead.meta?.category }} · {{ formatDate(lead.meta?.date) }}</small>
+        <h1>{{ lead.title }}</h1>
+      </NuxtLink>
+      <div class="briefs">
+        <NuxtLink v-for="p in rankPosts" :key="p.path" :to="p.path">
+          <img :src="p.meta?.image" alt=""><strong>{{ p.title }}</strong>
+        </NuxtLink>
+      </div>
+      <h2>최신 기사</h2>
+      <NuxtLink class="row" v-for="p in feedPosts" :key="p.path" :to="p.path">
+        <div><small>{{ p.meta?.category }} · {{ formatDate(p.meta?.date) }}</small><h3>{{ p.title }}</h3></div>
+        <img :src="p.meta?.image" alt="" loading="lazy">
+      </NuxtLink>
+      <button v-if="feedPosts.length < allRestPosts.length" class="load-more" @click="loadMore">기사 더 보기</button>
     </div>
-  </div>
+    <aside><h2>생활 도구</h2><NuxtLink class="tool" to="/tools"><span aria-hidden="true">¥ → ₩</span><strong>환율·관세 계산기 ↗</strong></NuxtLink>
+      <a class="translator" href="https://chromewebstore.google.com/detail/glass-translate/bmpngbhognccelolocmldfiobljjfnco" target="_blank" rel="noopener noreferrer">
+        <span class="lens" aria-hidden="true">文<span>가</span></span>
+        <strong>Glass Translate</strong>
+        <span class="summary">웹페이지·이미지·PDF에서 원하는 부분만 번역하세요.</span>
+        <span class="store-link">Chrome 웹 스토어 ↗</span>
+      </a>
+      <NuxtLink class="utility" to="/search">기사 검색 ↗</NuxtLink><NuxtLink class="utility" to="/about">cn2kr 소개 ↗</NuxtLink>
+    </aside>
+  </main>
 </template>
-
 <script setup>
-import { CATEGORIES, categoryColor } from '~/composables/useCategories'
 
 const { data: posts } = await useAsyncData('home-posts', () =>
   queryCollection('articles').all()
@@ -127,9 +52,19 @@ const sortedPosts = computed(() =>
 
 const lead = computed(() => sortedPosts.value[0] || null)
 const rankPosts = computed(() => sortedPosts.value.slice(1, 5))
-const allRestPosts = computed(() => sortedPosts.value.slice(5))
+const guideLabels = {
+  'china-trip-payment-sim-setup-2026': '여행 전 준비',
+  'china-cross-border-shipping-customs-guide': '배송과 통관',
+  'china-high-speed-rail-korean-tips': '고속철 이용',
+}
+const guides = computed(() => sortedPosts.value.slice(5).flatMap(post => {
+  const label = guideLabels[post.path.split('/').pop()]
+  return label ? [{ path: post.path, title: post.title, label }] : []
+}))
+const allRestPosts = computed(() => sortedPosts.value.slice(5).filter(
+  post => !guides.value.some(guide => guide.path === post.path)
+))
 
-const popularPosts = computed(() => sortedPosts.value.slice(0, 6))
 
 const visibleCount = ref(12)
 const feedPosts = computed(() => allRestPosts.value.slice(0, visibleCount.value))
@@ -155,3 +90,45 @@ useSeoMeta({
   ogUrl: 'https://cn2kr.net',
 })
 </script>
+
+<style scoped>
+:global(body:has(.desk.container)) {
+  background:
+    radial-gradient(ellipse 64% 620px at 0% 0%, #b7ebff 0%, transparent 82%),
+    radial-gradient(ellipse 55% 510px at 100% 0%, #fff0af 0%, transparent 82%),
+    #fff;
+}
+.desk {display:grid;grid-template-columns:minmax(140px,.85fr) minmax(0,3.1fr) minmax(150px,.9fr);gap:clamp(18px,2.3vw,36px);padding-block:28px 60px;color:#162032;}
+.desk h2 {border-top:3px solid #192333;padding-top:10px;font-size:1.1rem;}
+.rail section,.utility,.row {border-bottom:1px solid #cfd5de;padding-block:15px;}
+.channel,.channel-story,.utility,.headline,.tool strong {display:block;}
+.channel,.desk small {font-weight:750;color:#204cd6;}
+.channel-story {font-size:.9rem;line-height:1.48;margin-top:6px;}
+.headline img,.row img,.briefs img {width:100%;object-fit:cover;}
+.headline img {aspect-ratio:2.55;}
+.headline small {display:block;margin-top:12px;}
+.headline h1 {font-size:clamp(1.7rem,3vw,2.75rem);line-height:1.18;letter-spacing:-.055em;}
+.stream,.channel-story,.tool {word-break:keep-all;overflow-wrap:anywhere;}
+.briefs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:20px 0 30px;}
+.briefs a {display:grid;align-items:center;grid-template-columns:76px 1fr;gap:10px;font-size:.96rem;line-height:1.38;}
+.briefs img {aspect-ratio:1.25;}
+.briefs strong {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.row {display:grid;grid-template-columns:1fr 24%;align-items:center;gap:20px;}
+.row img {aspect-ratio:1.65;}
+.row h3 {line-height:1.35;}
+.tool {display:block;background:#1e43c9;color:white;padding:16px;margin:16px 0 4px;}
+.tool span {display:block;font-size:1.95rem;font-weight:850;letter-spacing:-.06em;margin-bottom:16px;}
+.desk a:hover {text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:850px){.desk {grid-template-columns:minmax(0,1fr) 160px;} .rail {grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;} .rail h2,.channel-story {display:none;} .rail section {padding:0;border:0;}}
+@media(max-width:640px){.desk {display:flex;flex-direction:column;padding-inline:16px;gap:16px;} .rail {gap:10px;font-size:.85rem;} .briefs {grid-template-columns:1fr;} .headline img {aspect-ratio:1.95;} }
+.translator {display:grid; gap:9px; margin:12px 0 4px; padding:18px 15px 14px; border:1px solid #c1d3ef; border-radius:10px; background:linear-gradient(145deg,#e1f4ff,#f6f5ff 72%); color:#172e53;}
+.lens {position:relative;display:grid;place-items:center;width:36px;height:36px;margin-bottom:7px;border:1px solid white;border-radius:10px;background:#d1e4ff;color:#204aa1;font-weight:800;box-shadow:0 2px 6px #253c661a;}
+.lens span {position:absolute;right:-10px;bottom:-4px;background:#284cad;color:white;border:2px solid #eff5ff;border-radius:7px;padding:0 4px;font-size:12px;}
+.translator strong {font-size:1.18rem;line-height:1.2;letter-spacing:-.035em;}
+.summary {font-size:.84rem;line-height:1.5;color:#41546c;}
+.store-link {border-top:1px solid #c8d5e8;padding-top:9px;color:#2149a0;font-size:.81rem;font-weight:750;}
+.desk .translator:hover {border-color:#769bd7;text-decoration:none;}
+.translator:hover .store-link,.translator:focus-visible .store-link {text-decoration:underline;}
+@media(max-width:850px){.rail {display:block;order:2;} .rail h2 {display:block;} .rail section {padding-block:12px;border-bottom:1px solid #cfd5de;}}
+.topic-hint {display:block;margin-top:6px;font-size:.85rem;color:#495b70;word-break:keep-all;}
+</style>
