@@ -31,7 +31,7 @@ export default defineEventHandler(async (event) => {
       const description = p.description || p.meta?.description || ''
       const category = p.meta?.category || ''
       const date = toPubDate(p.meta?.date)
-      const link = `${SITE_URL}${p.path}`
+      const link = `${SITE_URL}${p.path.replace(/\/$/, '')}/`
 
       return [
         '    <item>',
