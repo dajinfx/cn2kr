@@ -72,6 +72,34 @@
         </div>
       </section>
     </div>
+
+    <!-- 翻译工具：Glass Translate（玻璃拟态卡片） -->
+    <section class="translate-card">
+      <div class="translate-glass">
+        <div class="translate-mark" aria-hidden="true">
+          <span class="translate-mark-zh">中</span>
+          <span class="translate-mark-arrow">→</span>
+          <span class="translate-mark-kr">한</span>
+        </div>
+        <div class="translate-body">
+          <h2 class="tool-title">번역 도구 <span class="translate-badge">Glass Translate</span></h2>
+          <p class="translate-desc">유리창을 움직이듯, 복사·붙여넣기 없이 중국어를 한국어로 바로 번역합니다.</p>
+          <ul class="translate-features">
+            <li>웹페이지 · 이미지 · PDF</li>
+            <li>원하는 영역만 즉시 번역</li>
+            <li>원문과 번역을 나란히 확인</li>
+          </ul>
+        </div>
+        <a
+          class="translate-cta"
+          href="https://chromewebstore.google.com/detail/glass-translate/bmpngbhognccelolocmldfiobljjfnco"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome에 추가 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
   </div>
 </template>
 
