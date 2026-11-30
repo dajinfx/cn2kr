@@ -27,7 +27,11 @@
       </NuxtLink>
       <button v-if="feedPosts.length < allRestPosts.length" class="load-more" @click="loadMore">기사 더 보기</button>
     </div>
-    <aside><h2>생활 도구</h2><NuxtLink class="tool" to="/tools"><span aria-hidden="true">¥ → ₩</span><strong>환율·관세 계산기 ↗</strong></NuxtLink>
+    <aside><h2>생활 도구</h2><NuxtLink class="exchange-card" to="/tools">
+        <span class="currency-strip" aria-hidden="true"><b>₩</b><b>$</b><b>€</b><b>¥</b><i>⇄</i></span>
+        <strong>환율계산기 <span aria-hidden="true">↗</span></strong>
+        <small>원하는 통화에 금액을 입력하면 다른 통화도 함께 계산돼요.</small>
+      </NuxtLink>
       <a class="translator" href="https://chromewebstore.google.com/detail/glass-translate/bmpngbhognccelolocmldfiobljjfnco" target="_blank" rel="noopener noreferrer">
         <span class="lens" aria-hidden="true">文<span>가</span></span>
         <strong>Glass Translate</strong>
@@ -116,8 +120,6 @@ useSeoMeta({
 .row {display:grid;grid-template-columns:1fr 24%;align-items:center;gap:20px;}
 .row img {aspect-ratio:1.65;}
 .row h3 {line-height:1.35;}
-.tool {display:block;background:#1e43c9;color:white;padding:16px;margin:16px 0 4px;}
-.tool span {display:block;font-size:1.95rem;font-weight:850;letter-spacing:-.06em;margin-bottom:16px;}
 .desk a:hover {text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:850px){.desk {grid-template-columns:minmax(0,1fr) 160px;} .rail {grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;} .rail h2,.channel-story {display:none;} .rail section {padding:0;border:0;}}
 @media(max-width:640px){.desk {display:flex;flex-direction:column;padding-inline:16px;gap:16px;} .rail {gap:10px;font-size:.85rem;} .briefs {grid-template-columns:1fr;} .headline img {aspect-ratio:1.95;} }
@@ -131,4 +133,13 @@ useSeoMeta({
 .translator:hover .store-link,.translator:focus-visible .store-link {text-decoration:underline;}
 @media(max-width:850px){.rail {display:block;order:2;} .rail h2 {display:block;} .rail section {padding-block:12px;border-bottom:1px solid #cfd5de;}}
 .topic-hint {display:block;margin-top:6px;font-size:.85rem;color:#495b70;word-break:keep-all;}
+.exchange-card {display:grid;gap:6px;margin:16px 0 4px;padding:18px 16px;border:1px solid #eac3ab;border-radius:12px;color:#462719;background:radial-gradient(ellipse at top right,#ffc7ae,transparent 70%),linear-gradient(125deg,#fff6dc,#ffe7d4);box-shadow:0 3px 10px #7034180d;}
+.currency-strip {display:flex;align-items:center;margin-bottom:10px;padding-left:2px;}
+.currency-strip b {display:grid;place-items:center;width:29px;height:29px;margin-left:-2px;border:2px solid #fff3df;border-radius:50%;background:#904527;color:white;font:700 15px/1 system-ui;}
+.currency-strip b:nth-child(even) {background:#ffe0ac;color:#61321e;}
+.currency-strip i {margin-left:7px;font:700 19px/1 system-ui;color:#884528;}
+.exchange-card strong {display:flex;align-items:center;justify-content:space-between;font-size:1.18rem;}
+.exchange-card strong span {font-size:.95rem;}
+.desk .exchange-card small {color:#684634;font-weight:500;line-height:1.5;word-break:keep-all;}
+.desk .exchange-card:hover,.desk .exchange-card:focus-visible {border-color:#a85730;text-decoration:none;box-shadow:0 4px 14px #70341821;}
 </style>
