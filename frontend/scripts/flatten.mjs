@@ -3,7 +3,7 @@
 import { readdirSync, renameSync, rmSync, existsSync, statSync } from 'node:fs'
 import { join, dirname, basename } from 'node:path'
 
-const OUT = '.output/public'
+const OUT = existsSync('.output/public') ? '.output/public' : 'dist'
 
 // 1. 收集所有子目录里的 index.html（根目录 index.html 不动）
 const toMove = []
