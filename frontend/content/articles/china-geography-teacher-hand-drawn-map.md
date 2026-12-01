@@ -5,6 +5,8 @@ description: "중국에서 지리 교사가 칠판에 직접 지도를 그려 �
 date: 2026-12-01
 image: "/images/china-geography-teacher-hand-drawn-map.jpg"
 source: "https://news.qq.com/rain/a/20251105A0687F00"
+videos:
+  - "/videos/geography-class.mp4"
 tags:
   - 중국 교육
   - 손그림 지도
