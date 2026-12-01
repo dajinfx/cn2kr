@@ -3,8 +3,10 @@ title: "중국 교실의 AI 칠판, 한국에는 언제쯤 올까"
 category: "중국사회"
 description: "최근 한 영상이 해외 소셜미디어를 뜨겁게 달궜습니다. 캐나다 출신의 자기매체 창작자 아가르왈이 칠판 앞에 서서 방정식을 하나 적자 도형이 곧바로 생성됐습니다. 이어 정육면체를 그리자 즉시 마음대로 회전할 수 있는 3차원 모델로 바뀌었고, 각도와..."
 date: 2026-12-01
-image: "/images/china-ai-blackboard-classroom-edtech.svg"
+image: "/images/china-ai-blackboard-classroom-edtech.jpg"
 source: "https://zhuanlan.zhihu.com/p/2068681870196445285"
+videos:
+  - "/videos/geography-class.mp4"
 tags:
   - AI 칠판
   - 중국 교육 기술
