@@ -6,7 +6,7 @@ date: 2026-12-01
 image: "/images/china-ai-blackboard-classroom-edtech.jpg"
 source: "https://zhuanlan.zhihu.com/p/2068681870196445285"
 videos:
-  - "/videos/geography-class.mp4"
+  - "/videos/ai-blackboard-classroom.mp4"
 tags:
   - AI 칠판
   - 중국 교육 기술
