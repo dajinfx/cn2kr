@@ -143,6 +143,15 @@ CHINA_KEYWORDS = [
     "北京", "上海", "深圳", "广州", "杭州", "成都", "重庆", "西安", "武汉",
 ]
 
+# tech 专属词：这些词只在「중국 테크」分类放宽时可用。
+# 其他分类(尤其 중국 여행)放宽兜底时若命中这些词，会把科技新闻混进旅行/社会/直购候选，
+# 导致 DeepSeek 跑题 + 配图错配（例：travel 混入「MiniMax M4 华为昇腾芯片」新闻）。
+TECH_ONLY_KEYWORDS = [
+    "华为", "小米", "比亚迪", "芯片", "半导体", "光刻机", "电动车", "新能源",
+    "大模型", "人工智能", "机器人", "无人机", "鸿蒙", "麒麟", "5G", "折叠屏",
+    "deepseek", "大疆", "蔚来", "小鹏", "理想", "宁德时代", "中芯国际",
+]
+
 
 def _get(url, timeout=15, headers=None):
     req = urllib.request.Request(url, headers=headers or UA)
@@ -365,7 +374,11 @@ def filter_relevant(items, category, min_keep=3):
         kept = [it for it in items if any(kw in (it.get("title") or "") for kw in kws)]
         if len(kept) >= min_keep:
             return kept
-    kept = [it for it in items if any(kw in (it.get("title") or "") for kw in CHINA_KEYWORDS)]
+    # 放宽兜底：非 tech 分类不能用 tech 专属词（避免科技新闻混入 travel/society/direct 跑题）
+    broad = CHINA_KEYWORDS
+    if category != "중국 테크":
+        broad = [k for k in CHINA_KEYWORDS if k not in TECH_ONLY_KEYWORDS]
+    kept = [it for it in items if any(kw in (it.get("title") or "") for kw in broad)]
     return kept if kept else items
 
 
