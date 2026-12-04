@@ -1,2 +1,7 @@
 /images/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# 文章页 HTML 不缓存：删除/更新能立即生效（Cloudflare Pages 默认对静态 HTML 缓存 7 天，
+# 曾导致删除文章后旧 URL 仍返回缓存内容）
+/articles/*
+  Cache-Control: public, max-age=0, must-revalidate
