@@ -948,23 +948,9 @@ def download_inline_images(slug, content, inline_images, image_dir, referer=None
         new_content = pattern.sub(f"![{alt}]({rels[i]})", new_content, count=1)
         used += 1
 
-    # 2) 剩余图片均匀插到段落之间
-    extra = rels[used:]
-    if extra:
-        blocks = [b for b in new_content.split("\n\n") if b.strip()]
-        if len(blocks) >= 2:
-            gap = max(1, len(blocks) // (len(extra) + 1))
-            out = []
-            idx = 0
-            for i, b in enumerate(blocks):
-                out.append(b)
-                if idx < len(extra) and (i + 1) % gap == 0 and (i + 1) < len(blocks):
-                    out.append(f"![이미지 {used + idx + 1}]({extra[idx]})")
-                    idx += 1
-            while idx < len(extra):
-                out.append(f"![이미지 {used + idx + 1}]({extra[idx]})")
-                idx += 1
-            new_content = "\n\n".join(out)
+    # 注意：不再把「多余原文图」自动均匀插到段落之间。
+    # 那会产出 "![이미지 N]" 这种无意义 alt 占位符，且无法保证图片与所在段落相关（配图铁律）。
+    # 只保留 DeepSeek 在正文里明确用 [이미지: 검색어 | 한글설명] 标记过的图片位置。
 
     return new_content, len(rels)
 
@@ -1097,6 +1083,13 @@ def main():
         chosen = items[idx] if 0 <= idx < len(items) else None
         if chosen:
             print(f"  来源: {chosen['src']} 《{chosen['title'][:30]}》 {chosen.get('url') or '(无链接)'}")
+            # 配图铁律：候选原文标题必须与当前分类相关，否则是「内容跑题」的错配，绝不能拿它的原文图当配图。
+            # （例：travel 分类候选里混入了「MiniMax M4 芯片」这种科技新闻，配图会变成与正文无关的芯片图）
+            cat_kws = CATEGORY_RELEVANCE.get(category, [])
+            cand_title = (chosen.get("title") or "")
+            if cat_kws and not any(kw in cand_title for kw in cat_kws):
+                print(f"  ⚠️ 候选《{cand_title[:20]}》与分类[{category}]无关，判定跑题 → 不配原文图（改用兜底）")
+                chosen = None
 
         if args.dry_run:
             print(article["content"][:250] + "...")
