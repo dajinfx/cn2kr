@@ -7,5 +7,8 @@
 /articles/china-mini-pc-deepseek-search-cost/ /articles/china-999yuan-mini-pc-teardown/ 301
 /articles/apple-ai-agent-china-travel-tips / 301
 /articles/apple-ai-agent-china-travel-tips/ / 301
+# 跑题自动生成文章（source 错配 MiniMax M4 芯片，已删除）
+/articles/china-travel-prepayment-visa-guide / 301
+/articles/china-travel-prepayment-visa-guide/ / 301
 # 尾斜杠去除：带斜杠 URL 一律 301 到不带斜杠（配合展平产物，全站 URL 不带尾斜杠）
 /*/  /:splat  301
