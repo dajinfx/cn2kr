@@ -326,7 +326,15 @@ def main():
         time.sleep(2.5)  # 放慢节奏，避免 DeepSeek/Wikimedia 限流
         cand = pick_with_fallback(query, cat, skip_titles=used, title=title)
         if not cand:
-            print("   -> 无匹配结果，保留 SVG ❌")
+            # 禁止「单色无图」SVG 占位图上线：搜不到真实图时，删除 image 字段（文章不配封面），
+            # 而不是保留单色 SVG 占位图。
+            print("   -> 无匹配结果，删除 image 字段（不保留单色 SVG）❌")
+            md_path = os.path.join(CONTENT_DIR, name + ".md")
+            with open(md_path, encoding="utf-8") as fh:
+                txt = fh.read()
+            txt = re.sub(r'image:\s*"/images/[^"]+\.svg"\n', "", txt)
+            with open(md_path, "w", encoding="utf-8") as fh:
+                fh.write(txt)
             fail += 1
             continue
         thumb, wm_title, mime, w = cand

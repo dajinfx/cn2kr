@@ -36,6 +36,9 @@ jobs:
           esac
           echo "今日分类: $CAT"
           python pipeline.py --category "$CAT" --count 1
+          # 把 pipeline 生成的 SVG 占位图替换成真实照片（Wikimedia Commons）。
+          # 禁止「单色无图」占位图直接上线 —— 生成后立刻配真实图。
+          python fetch_images.py
 
       - name: Commit and push
         run: |
