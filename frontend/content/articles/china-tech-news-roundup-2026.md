@@ -1,9 +1,9 @@
 ---
 title: "중국 테크 뉴스 요약: 양자내성암호 전환과 AI 모델 경쟁"
-category: "중국사회"
+category: "중국 테크"
 description: "2026년 2월 현재 중국과 글로벌 테크 업계에서 주목할 만한 소식들이 쏟아졌습니다. 보안 표준 전환부터 인공지능 모델 경쟁, 전기차 판매 목표까지 분야가 다양합니다. 한국 독자 입장에서 중국 테크 흐름을 가늠할 수 있는 대표 소식들을 짚어봅니다...."
 date: 2026-12-05
-image: "/images/china-tech-news-roundup-2026.svg"
+image: "/images/china-tech-news-roundup-2026.jpg"
 tags:
   - 중국 테크
   - 양자내성암호
